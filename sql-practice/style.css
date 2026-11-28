@@ -10,3 +10,1021 @@
 @media(max-width:700px){.intro h1{font-size:18px}.intro .eyebrow{display:none}.intro p{font-size:10px}.question-pane[data-mode=practice] .concept-card{display:none}.question-pane[data-mode=practice] .question-body{padding-bottom:0}.question-text{font-size:13px}.question-pane[data-mode=practice] .schema-details{padding-top:10px}.problem-text strong{font-size:11px}}
 @media(max-width:360px){.curriculum .search{width:121px}.shortcut{display:none}.run-toolbar>div{width:100%}.run-toolbar .run-button,.run-toolbar .grade-button{flex:1}.intro{gap:8px}.intro h1{font-size:17px}}
 @media(max-width:1000px){.problem-list{scroll-snap-type:none}}
+
+/* ==================================================
+   D3 Lab SQL Practice
+   Typography & Readability Update
+   2026.11.28
+   ================================================== */
+
+/* 01. 기본 글꼴 및 색상 */
+
+:root {
+  --sans: 'Pretendard', 'Noto Sans KR',
+          'Malgun Gothic', sans-serif;
+
+  --mono: 'JetBrains Mono', 'Pretendard',
+          Consolas, monospace;
+
+  --ink: #172438;
+  --muted: #536176;
+  --line: #dfe5ed;
+  --accent: #315fe9;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 02. 상단 헤더 */
+
+.brand strong {
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.brand-sub {
+  font-size: 14px;
+  color: #475569;
+}
+
+.lab-badge {
+  font-size: 12px;
+  color: #536176;
+}
+
+.eyebrow {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.intro h1 {
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.intro p {
+  font-size: 14px;
+  color: #526176;
+  line-height: 1.75;
+}
+
+/* 03. 학습 진도 */
+
+.progress-caption {
+  font-size: 13px;
+}
+
+.progress-caption span {
+  color: #475569;
+}
+
+.progress-caption strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #24344d;
+}
+
+.progress-block small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.progress-track {
+  height: 6px;
+}
+
+/* 04. 학습 로드맵 */
+
+.curriculum-title strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.curriculum-title > span {
+  font-size: 12px;
+  color: #475569;
+}
+
+.track-filters button {
+  font-size: 12px;
+  font-weight: 500;
+  color: #536176;
+  padding: 8px 5px;
+}
+
+.track-filters button.active {
+  color: #172438;
+  font-weight: 700;
+}
+
+.search {
+  border-color: #d8e0ea;
+}
+
+.search input {
+  font-size: 13px;
+  color: #24344d;
+}
+
+.search input::placeholder {
+  color: #64748b;
+}
+
+.search kbd {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.list-caption {
+  font-size: 11px;
+  color: #536176;
+  font-weight: 600;
+}
+
+.problem-item {
+  padding: 14px 10px;
+  min-height: 65px;
+}
+
+.problem-text strong {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.55;
+  color: #24344d;
+  word-break: keep-all;
+}
+
+.problem-text small {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.problem-num {
+  width: 29px;
+  height: 29px;
+  font-size: 11px;
+  color: #536176;
+}
+
+.problem-item.active {
+  background: #eaf0ff;
+  border-color: #d3dfff;
+}
+
+.problem-item.active .problem-text strong {
+  color: #244fc7;
+}
+
+.curriculum-footer {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.curriculum-footer button {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+
+/* 05. 학습 공간 */
+
+.workspace-bar {
+  font-size: 12px;
+  color: #536176;
+}
+
+.engine-status {
+  font-size: 11px;
+  color: #475569;
+}
+
+.question-id {
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.difficulty {
+  font-size: 11px;
+  font-weight: 600;
+  color: #47682c;
+}
+
+.difficulty.medium {
+  color: #90651d;
+}
+
+.difficulty.hard {
+  color: #9f4054;
+}
+
+.done-badge {
+  font-size: 12px;
+}
+
+.question-pane h2 {
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -0.6px;
+}
+
+/* 06. 직접풀기 / 따라하기 */
+
+.mode-tabs button {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 11px 0 13px;
+}
+
+.mode-tabs button[aria-selected="true"] {
+  color: #315fe9;
+  font-weight: 700;
+}
+
+.mode-tabs button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 07. 핵심 개념 및 문제 설명 */
+
+.concept-card {
+  background: #f4f7ff;
+  border-color: #dce5f5;
+  padding: 16px;
+}
+
+.small-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #405c8b;
+  letter-spacing: 0;
+}
+
+.concept-card p {
+  font-size: 14px;
+  font-weight: 400;
+  color: #3e4f68;
+  line-height: 1.85;
+}
+
+.task-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #34445e;
+}
+
+.question-text {
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.85;
+  color: #172438;
+  word-break: keep-all;
+}
+
+.guide-step strong {
+  font-size: 14px;
+  color: #24344d;
+}
+
+.guide-step p {
+  font-size: 13px;
+  color: #536176;
+  line-height: 1.7;
+}
+
+.guide-step > span {
+  width: 23px;
+  height: 23px;
+  font-size: 11px;
+  color: #405c8b;
+}
+
+/* 08. 힌트 및 예시 답안 */
+
+.hint-tools {
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.hint-tools button {
+  font-size: 13px;
+  font-weight: 500;
+  color: #536987;
+}
+
+.hint-tools svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hint-box {
+  font-size: 14px;
+  color: #795c25;
+  line-height: 1.8;
+}
+
+.solution-box pre {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: #34445e;
+}
+
+.solution-box button {
+  font-size: 12px;
+  color: #34445e;
+}
+
+/* 09. 테이블 구조 안내 */
+
+.schema-details summary {
+  font-size: 13px;
+  font-weight: 650;
+  color: #40516c;
+}
+
+.schema-details svg {
+  width: 15px;
+  height: 15px;
+}
+
+.schema-card {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #40516c;
+  padding: 8px 10px;
+}
+
+.schema-card small {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.schema-tip {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+/* 10. 이전 / 다음 문제 */
+
+.question-pager {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.question-pager button {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.question-pager > span {
+  font-size: 12px;
+  color: #536176;
+}
+
+.question-pager #nextBtn {
+  font-weight: 700;
+}
+
+/* 11. SQL 편집기 */
+
+.editor-toolbar {
+  background: #1c2639;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.editor-toolbar strong {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.editor-toolbar button {
+  font-size: 12px;
+  color: #b8c5d9;
+}
+
+.sql-badge {
+  font-size: 10px;
+  color: #b8c5d9;
+}
+
+.code-editor {
+  height: 285px;
+}
+
+#lineNumbers {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 28px;
+  color: #8797b0;
+  min-width: 46px;
+}
+
+.code-content pre,
+.code-content textarea {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+
+.code-content pre {
+  color: #e2e8f0;
+}
+
+.code-content pre .kw {
+  color: #c4b5fd;
+}
+
+.code-content pre .str {
+  color: #bef0a2;
+}
+
+.code-content pre .num {
+  color: #f5c98b;
+}
+
+.code-content pre .comment {
+  color: #9aaec9;
+  font-style: normal;
+}
+
+/* 12. SQL 실행 및 채점 버튼 */
+
+.shortcut,
+.shortcut kbd {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.run-button,
+.grade-button {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 10px 15px;
+}
+
+.grade-button {
+  color: #40516c;
+  border-color: #d4dce8;
+}
+
+.run-toolbar svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 13. 실행 결과 / 기대 결과 탭 */
+
+.result-heading {
+  min-height: 53px;
+  flex-wrap: wrap;
+}
+
+.result-tabs {
+  gap: 22px;
+}
+
+.result-tabs button {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 15px 0 13px;
+}
+
+.result-tabs button[aria-selected="true"] {
+  color: #244fc7;
+  font-weight: 700;
+  border-bottom-color: #315fe9;
+}
+
+#resultMeta {
+  font-size: 12px;
+  color: #536176;
+  font-weight: 500;
+}
+
+/* ==================================================
+   14. 결과 테이블 가독성 개선
+   ================================================== */
+
+.result-area {
+  height: 310px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #aab8cc #f1f5f9;
+  background: #ffffff;
+}
+
+.result-area table {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.result-area th,
+.result-area td {
+  padding: 11px 14px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 테이블 헤더 */
+
+.result-area th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #edf2f8;
+  color: #24344d;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 2px solid #ccd7e5;
+}
+
+/* 테이블 본문 */
+
+.result-area td {
+  font-size: 14px;
+  font-weight: 500;
+  color: #24344d;
+}
+
+/* 행 번호 */
+
+.result-area th:first-child,
+.result-area td:first-child {
+  width: 40px;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* 교차 행 배경 */
+
+.result-area tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.result-area tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+/* 마우스를 올린 행 */
+
+.result-area tbody tr:hover {
+  background: #eaf1ff;
+}
+
+/* NULL 값 */
+
+.result-area .null {
+  color: #64748b;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.table-note {
+  font-size: 12px;
+  color: #536176;
+}
+
+/* 15. 실행 전 안내 */
+
+.empty-result strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.empty-result p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* 16. 채점 피드백 */
+
+.feedback {
+  font-size: 13px;
+  line-height: 1.8;
+  font-weight: 500;
+  color: #166b50;
+}
+
+.feedback.error {
+  color: #a83d3d;
+}
+
+.feedback.info {
+  color: #345b9a;
+}
+
+.feedback button {
+  font-size: 13px;
+}
+
+/* 17. 하단 안내 */
+
+.editor-footnote {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.page-footer {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.page-footer strong {
+  font-size: 13px;
+  color: #475569;
+}
+
+.page-footer button {
+  font-size: 12px;
+  color: #536987;
+}
+
+/* 18. 데이터 탐색 팝업 */
+
+dialog {
+  font-family: var(--sans);
+}
+
+.dialog-head h2 {
+  font-size: 23px;
+  color: #172438;
+}
+
+.dialog-tabs button {
+  font-size: 13px;
+}
+
+#dialogContent .fields code {
+  font-size: 12px;
+  color: #40516c;
+}
+
+#dialogContent p,
+#dialogContent li {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.85;
+}
+
+#dialogContent h3 {
+  font-size: 16px;
+  color: #24344d;
+}
+
+#dialogContent .result-area {
+  height: auto;
+  max-height: 380px;
+}
+
+#confirmDialog p {
+  font-size: 14px;
+  color: #475569;
+}
+
+.confirm-actions > button {
+  font-size: 13px;
+}
+
+/* ==================================================
+   19. PC 화면 최적화
+   ================================================== */
+
+@media (min-width: 1201px) {
+
+  .lab-layout {
+    grid-template-columns: 265px minmax(0, 1fr);
+  }
+
+  .work-grid {
+    grid-template-columns:
+      minmax(260px, 0.84fr)
+      minmax(360px, 1.16fr);
+
+    min-height: 730px;
+  }
+
+  .question-body {
+    max-height: 540px;
+  }
+
+  .problem-list {
+    height: 565px;
+  }
+}
+
+@media (min-width: 1600px) {
+
+  .lab-layout {
+    grid-template-columns: 275px minmax(0, 1fr);
+  }
+
+  .question-body {
+    max-height: 560px;
+  }
+
+  .code-editor {
+    height: 300px;
+  }
+
+  .result-area {
+    height: 320px;
+  }
+}
+
+/* ==================================================
+   20. 태블릿 화면 최적화
+   ================================================== */
+
+@media (max-width: 1200px) {
+
+  .track-filters button {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+
+  .question-pane h2 {
+    font-size: 21px;
+  }
+
+  .result-area th,
+  .result-area td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 1000px) {
+
+  .problem-item {
+    flex-basis: 215px;
+    min-height: 82px;
+  }
+
+  .problem-text strong {
+    font-size: 13px;
+  }
+
+  .problem-text small {
+    font-size: 11px;
+  }
+
+  .mobile-cue {
+    font-size: 12px;
+  }
+
+  .question-body {
+    max-height: 510px;
+  }
+}
+
+/* ==================================================
+   21. 모바일 화면 최적화
+   ================================================== */
+
+@media (max-width: 700px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .brand strong {
+    font-size: 18px;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+  }
+
+  .lab-badge {
+    font-size: 10px;
+  }
+
+  .intro h1 {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  .intro p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .progress-caption {
+    font-size: 10px;
+  }
+
+  .progress-caption strong {
+    font-size: 12px;
+  }
+
+  .curriculum-title strong {
+    font-size: 14px;
+  }
+
+  .curriculum-title > span {
+    font-size: 10px;
+  }
+
+  .search input {
+    font-size: 11px;
+  }
+
+  .track-filters button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .problem-item {
+    flex-basis: 195px;
+    min-height: 78px;
+  }
+
+  .problem-text strong {
+    font-size: 13px;
+  }
+
+  .problem-text small {
+    font-size: 11px;
+  }
+
+  .problem-num {
+    width: 25px;
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .workspace-bar {
+    font-size: 11px;
+  }
+
+  .engine-status {
+    font-size: 10px;
+  }
+
+  .question-pane h2 {
+    font-size: 22px;
+  }
+
+  .question-body {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mode-tabs button {
+    font-size: 14px;
+  }
+
+  .concept-card p {
+    font-size: 14px;
+  }
+
+  .question-text {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .hint-tools button {
+    font-size: 13px;
+  }
+
+  .schema-details summary {
+    font-size: 13px;
+  }
+
+  .schema-tip {
+    font-size: 12px;
+  }
+
+  .code-editor {
+    height: 250px;
+  }
+
+  .code-content pre,
+  .code-content textarea {
+    font-size: 14px;
+    line-height: 26px;
+  }
+
+  #lineNumbers {
+    font-size: 13px;
+    line-height: 26px;
+    min-width: 36px;
+  }
+
+  .run-toolbar .shortcut {
+    display: none;
+  }
+
+  .run-toolbar > div {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .run-button,
+  .grade-button {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+
+  .result-tabs {
+    gap: 16px;
+  }
+
+  .result-tabs button {
+    font-size: 13px;
+  }
+
+  #resultMeta {
+    font-size: 11px;
+  }
+
+  .result-area {
+    height: 285px;
+  }
+
+  .result-area th {
+    font-size: 12px;
+  }
+
+  .result-area td {
+    font-size: 13px;
+  }
+
+  .result-area th,
+  .result-area td {
+    padding: 11px 12px;
+  }
+
+  .result-area th:first-child,
+  .result-area td:first-child {
+    font-size: 11px;
+  }
+
+  .editor-footnote {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .page-footer,
+  .page-footer button {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .intro h1 {
+    font-size: 18px;
+  }
+
+  .curriculum .search {
+    width: 121px;
+  }
+
+  .lab-badge {
+    display: none;
+  }
+
+  .result-heading {
+    gap: 4px;
+  }
+}
+
+/* End of D3 Lab Readability Update */
